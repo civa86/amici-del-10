@@ -30,7 +30,7 @@ jobs:
           cache: yarn
 
       - name: App Version
-        run: echo -e $(node -e "console.log(require('./package.json').version);") > ./.env.production
+        run: echo -e VITE_APP_VERSION=$(node -e "console.log(require('./package.json').version);") > ./.env.production
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
