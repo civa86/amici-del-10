@@ -13,9 +13,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Install ImageMagik
+      - name: Install libfuse2
         run: |
           sudo apt-get install -y libfuse2
+
+      - name: Install ImageMagik
+        run: |
           sudo curl -o /usr/bin/magick https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36-x86_64.AppImage
           sudo chmod +x /usr/bin/magick
           magick --version
