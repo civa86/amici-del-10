@@ -43,6 +43,7 @@ __screenshots__/
 src/assets/temp
 src/assets/template.html
 TODO.md
+.env.*
 
 # Icons
 public/favicon.ico
