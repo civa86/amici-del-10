@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  src: url('/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+}
+
+@theme {
+  --color-fg: #7dfab0;
+  --color-fgdim: #3f9f6d;
+  --color-warn: #ffd166;
+  --color-error: #d95959;
+  --color-tube: #04120c;
+  --color-bg: #0c1013;
+  --color-surface: #171c20;
+  --color-ink: #eaeff1;
+  --color-ink2: #9ba5aa;
+  --color-line: #333c41;
+  --color-acc: #6ee7b7;
+  --font-mono: 'JetBrains Mono';
+  --animate-in: twr-10-in 320ms ease-out forwards;
+  --animate-type: twr-10-type 1.6s steps(22, end) 1.4s forwards;
+  --animate-blink: twr-10-blink 0.2s steps(1, end) infinite;
+}
+
+.twr-10 {
+  --twr-10-scan: 3px;
+  --twr-10-curve: 20px;
+}
+
+@keyframes twr-10-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The 22 here must equal the steps() count in --animate-type and the
+   motion-reduce:w-[22ch] utility in the markup. */
+
+@keyframes twr-10-type {
+  to {
+    width: 22ch;
+  }
+}
+
+@keyframes twr-10-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+/* No variant form, and unlayered so it outranks the arbitrary background. */
+
+@media (min-resolution: 1.5dppx) {
+  .twr-10__scan {
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0,
+      rgba(0, 0, 0, 0.6) calc(var(--twr-10-scan) * 0.5),
+      rgba(0, 0, 0, 0) calc(var(--twr-10-scan) * 1.34)
+    );
+  }
+}
+
+.twr-10:has(#twr-10-theme:checked) {
+  --color-bg: #d8dcde;
+  --color-bg: oklch(0.88 0.005 210);
+  --color-surface: #eef1f2;
+  --color-surface: oklch(0.95 0.003 210);
+  --color-ink: #14181a;
+  --color-ink: oklch(0.19 0.006 210);
+  --color-ink2: #4a5257;
+  --color-ink2: oklch(0.43 0.01 210);
+  --color-line: #a6aeb2;
+  --color-line: oklch(0.74 0.008 210);
+  --color-acc: #0c6b4d;
+  --color-acc: oklch(0.46 0.11 165);
+}
+
+html,
+body {
+  height: 100vh;
+  @apply bg-bg;
+}
+
+#app {
+  height: 100%;
+}
