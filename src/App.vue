@@ -3,6 +3,7 @@ import { useStore } from '@/stores/main'
 import StartScreen from '@/components/StartScreen.vue'
 import GameScreen from '@/components/GameScreen.vue'
 import GameOverScreen from '@/components/GameOverScreen.vue'
+import NumberButton from '@/components/NumberButton.vue'
 
 const store = useStore()
 </script>
@@ -33,35 +34,29 @@ const store = useStore()
               v-model="store.currentValue"
             />
             <GameOverScreen v-if="store.isGameOver" :points="store.scores" @click="store.restartGame()" />
+
             <!-- NUMPAD -->
             <section
               class="opacity-0 animate-in [animation-delay:calc(200ms)] min-w-0 grid grid-cols-3 content-start gap-2.5"
               :class="{ 'text-error': store.wrongAnswer }"
               v-if="store.isPlaying"
             >
-              <div
+              <NumberButton
                 v-for="i in 9"
-                class="rounded border border-[rgba(125,250,176,0.28)] bg-[rgba(125,250,176,0.04)] text-2xl text-center"
-                :class="{
-                  'opacity-40': !store.wrongAnswer && i !== store.answer && store.isAnswering,
-                  'border-[rgba(125,250,176,0.28)] bg-[rgba(125,250,176,0.04)]': !store.wrongAnswer,
-                  'border-[rgba(232,35,35,0.68)]': store.wrongAnswer
-                }"
+                :wrong="store.wrongAnswer"
+                :wait="store.isAnswering"
+                :answer="store.answer"
+                :num="i"
                 @click="store.submitReponse(i)"
-              >
-                <div class="p-4" :key="`numpad-${i}`">{{ i }}</div>
-              </div>
-              <div
-                class="col-start-2 rounded border text-2xl text-center bg-[rgba(125,250,176,0.04)]"
-                :class="{
-                  'opacity-40': !store.wrongAnswer && 0 !== store.answer && store.isAnswering,
-                  'border-[rgba(125,250,176,0.28)] bg-[rgba(125,250,176,0.04)]': !store.wrongAnswer,
-                  'border-[rgba(232,35,35,0.68)]': store.wrongAnswer
-                }"
+              />
+              <NumberButton
+                class="col-start-2"
+                :wrong="store.wrongAnswer"
+                :wait="store.isAnswering"
+                :answer="store.answer"
+                :num="0"
                 @click="store.submitReponse(0)"
-              >
-                <div class="p-4">0</div>
-              </div>
+              />
             </section>
           </div>
 

@@ -54,7 +54,7 @@ export const useStore = defineStore('counter', () => {
           correctAnswer.value = false
           currentValue.value = getRandomInt(1, 10)
           isAnswering.value = false
-        }, 700)
+        }, 600)
       } else {
         // Wrong Response: game over
         wrongAnswer.value = true
@@ -62,7 +62,7 @@ export const useStore = defineStore('counter', () => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER
           isAnswering.value = false
-        }, 700)
+        }, 1000)
       }
     }
   }
