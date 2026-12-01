@@ -5,6 +5,29 @@ on:
     branches: [main]
 
 jobs:
+  icons:
+    name: Build Icons
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: brew install imagemagick
+
+      - name: Generate Icons
+        run: |
+          ./src/scripts/icons-generator.sh
+          ls -al ./public
+
+      - name: Upload build icons
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-icons
+          path: public/**
+          if-no-files-found: error
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -12,21 +35,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-
-      - name: Install libfuse2
-        run: |
-          sudo apt-get install -y libfuse2
-
-      - name: Install ImageMagik
-        run: |
-          sudo curl -o /usr/bin/magick https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36-x86_64.AppImage
-          sudo chmod +x /usr/bin/magick
-          magick --version
-
-      - name: Generate Icons
-        run: |
-          ./src/scripts/icons-generator.sh
-          ls -al ./public
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -39,6 +47,12 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+
+      - name: Download generated icons
+        uses: actions/download-artifact@v4
+        with:
+          name: build-icons
+          path: public
 
       - name: Build App
         run: yarn build
