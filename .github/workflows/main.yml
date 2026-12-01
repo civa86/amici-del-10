@@ -2,7 +2,7 @@ name: Amici del 10
 
 on:
   push:
-    branches: [master]
+    branches: [main]
 
 jobs:
   build:
