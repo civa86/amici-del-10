@@ -5,29 +5,6 @@ on:
     branches: [main]
 
 jobs:
-  icons:
-    name: Build Icons
-    runs-on: macos-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install ImageMagick
-        run: brew install imagemagick
-
-      - name: Generate Icons
-        run: |
-          ./src/scripts/icons-generator.sh
-          ls -al ./public
-
-      - name: Upload build icons
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-icons
-          path: public/**
-          if-no-files-found: error
-
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -48,12 +25,6 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
-
-      - name: Download generated icons
-        uses: actions/download-artifact@v4
-        with:
-          name: build-icons
-          path: public
 
       - name: Build App
         run: yarn build
