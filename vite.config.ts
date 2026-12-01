@@ -15,6 +15,25 @@ export default defineConfig(({ command, mode }) => ({
       registerType: 'autoUpdate',
       devOptions: {
         enabled: Boolean(mode === 'development')
+      },
+      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      manifest: {
+        name: 'Gli Amici del 10',
+        short_name: 'AmiciDel10',
+        description: 'Gli Amici del 10: math game for children',
+        theme_color: '#7dfab0',
+        icons: [
+          {
+            src: 'pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png'
+          }
+        ]
       }
     })
   ],
