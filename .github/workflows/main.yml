@@ -21,7 +21,9 @@ jobs:
           magick --version
 
       - name: Generate Icons
-        run: ./src/scripts/icons-generator.sh
+        run: |
+          ./src/scripts/icons-generator.sh
+          ls -al ./public
 
       - name: Setup Node
         uses: actions/setup-node@v4
