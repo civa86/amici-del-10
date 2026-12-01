@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => ({
+  base: command === 'build' ? '/amici-del-10/' : '/',
   plugins: [
     vue(),
     vueDevTools(),
