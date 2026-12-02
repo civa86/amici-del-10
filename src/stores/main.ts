@@ -1,6 +1,9 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { getRandomInt } from '@/utils'
+import { useSoundsStore } from '@/stores/sounds'
+
+const FADE_IN_MS = 500
 
 enum GameState {
   START,
@@ -11,6 +14,7 @@ enum GameState {
 }
 
 export const useStore = defineStore('counter', () => {
+  const sounds = useSoundsStore()
   const appVersion = ref(import.meta.env.VITE_APP_VERSION)
   const gameState = ref<GameState>(GameState.START)
   const currentValue = ref(-1)
@@ -19,6 +23,8 @@ export const useStore = defineStore('counter', () => {
   const isAnswering = ref(false)
   const correctAnswer = ref(false)
   const wrongAnswer = ref(false)
+  const canRestart = ref(false)
+  const restartDelay = ref(0)
 
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
   const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
@@ -32,13 +38,15 @@ export const useStore = defineStore('counter', () => {
   }
 
   const restartGame = () => {
-    if (gameState.value === GameState.GAME_OVER) {
-      currentValue.value = -1
+    if (gameState.value === GameState.GAME_OVER && canRestart.value) {
       answer.value = -1
       scores.value = 0
+      isAnswering.value = false
       correctAnswer.value = false
       wrongAnswer.value = false
-      gameState.value = GameState.START
+
+      currentValue.value = getRandomInt(1, 10)
+      gameState.value = GameState.PLAY
     }
   }
 
@@ -49,6 +57,7 @@ export const useStore = defineStore('counter', () => {
       if (currentValue.value + responseNumber === 10) {
         // Right Response: next turn
         correctAnswer.value = true
+        sounds.playSuccess()
         scores.value++
         setTimeout(() => {
           correctAnswer.value = false
@@ -58,11 +67,18 @@ export const useStore = defineStore('counter', () => {
       } else {
         // Wrong Response: game over
         wrongAnswer.value = true
+        sounds.playError()
         setTimeout(() => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER
+          restartDelay.value = sounds.muted ? 600 : sounds.gameOverDuration - FADE_IN_MS
+          canRestart.value = false
+          setTimeout(() => {
+            canRestart.value = true
+          }, restartDelay.value + FADE_IN_MS)
+          sounds.playGameOver()
           isAnswering.value = false
-        }, 1000)
+        }, 900)
       }
     }
   }
@@ -76,6 +92,7 @@ export const useStore = defineStore('counter', () => {
     scores,
     correctAnswer,
     wrongAnswer,
+    restartDelay,
 
     // GETTERS
     isStart,
