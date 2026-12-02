@@ -62,7 +62,7 @@ export const useStore = defineStore('counter', () => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER
           isAnswering.value = false
-        }, 1000)
+        }, 900)
       }
     }
   }
