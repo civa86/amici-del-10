@@ -122,12 +122,20 @@
 
 @layer base {
   html {
-    height: 100dvh;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--color-ocean-500);
     font-family: var(--font-sans);
     color: var(--color-ink);
   }
   body {
-    height: 100%;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     @apply bg-ocean;
   }
   button {
