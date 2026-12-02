@@ -34,7 +34,6 @@ export const useStore = defineStore('counter', () => {
     if (gameState.value === GameState.START) {
       gameState.value = GameState.PLAY
       currentValue.value = getRandomInt(1, 10)
-      sounds.startMusic()
     }
   }
 
@@ -48,7 +47,6 @@ export const useStore = defineStore('counter', () => {
 
       currentValue.value = getRandomInt(1, 10)
       gameState.value = GameState.PLAY
-      sounds.startMusic()
     }
   }
 
@@ -70,7 +68,6 @@ export const useStore = defineStore('counter', () => {
         // Wrong Response: game over
         wrongAnswer.value = true
         sounds.playError()
-        sounds.stopMusic()
         setTimeout(() => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER

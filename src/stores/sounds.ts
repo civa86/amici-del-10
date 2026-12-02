@@ -3,26 +3,12 @@ import { defineStore } from 'pinia'
 import * as Tone from 'tone'
 
 export const useSoundsStore = defineStore('sounds', () => {
-  const gameOverDuration = 1750
+  const gameOverDuration = 1400
   const muted = ref(false)
 
   let successSynth: Tone.PolySynth | null = null
   let errorSynth: Tone.PolySynth | null = null
   let gameOverSynth: Tone.PolySynth | null = null
-  let padSynth: Tone.PolySynth | null = null
-  let padLoop: Tone.Sequence | null = null
-  const isMusicPlaying = ref(false)
-
-  const PROGRESSION = [
-    ['A2', 'E3', 'A3', 'C4'],
-    ['F2', 'C3', 'F3', 'A3'],
-    ['D3', 'A3', 'D4', 'F4'],
-    ['E2', 'B2', 'E3', 'G#3']
-  ]
-
-  const PULSES: Array<[Array<string>, number]> = PROGRESSION.flatMap(chord =>
-    [1, 0.45, 0.7, 0.45, 0.9, 0.45, 0.7, 0.45].map((velocity): [Array<string>, number] => [chord, velocity])
-  )
 
   const init = async () => {
     await Tone.start()
@@ -44,46 +30,6 @@ export const useSoundsStore = defineStore('sounds', () => {
     }
   }
 
-  const initMusic = () => {
-    if (padLoop) return
-    const reverb = new Tone.Freeverb({ roomSize: 0.6, dampening: 2500, wet: 0.2 }).toDestination()
-    const filter = new Tone.Filter(1400, 'lowpass').connect(reverb)
-
-    padSynth = new Tone.PolySynth(Tone.Synth, {
-      oscillator: { type: 'sawtooth' },
-      envelope: { attack: 0.005, decay: 0.12, sustain: 0.25, release: 0.1 }
-    }).connect(filter)
-    padSynth.volume.value = -24
-
-    padLoop = new Tone.Sequence(
-      (time, index) => {
-        const pulse = PULSES[index]
-        if (pulse) padSynth?.triggerAttackRelease(pulse[0], '16n', time, pulse[1])
-      },
-      PULSES.map((_, index) => index),
-      '8n'
-    )
-  }
-
-  const startMusic = async () => {
-    if (isMusicPlaying.value) return
-    await init()
-    initMusic()
-    const transport = Tone.getTransport()
-    transport.bpm.value = 120
-    padLoop?.start(0)
-    transport.start()
-    isMusicPlaying.value = true
-  }
-
-  const stopMusic = () => {
-    if (!isMusicPlaying.value) return
-    const transport = Tone.getTransport()
-    transport.stop()
-    padSynth?.releaseAll()
-    isMusicPlaying.value = false
-  }
-
   const playGameOver = async () => {
     if (muted.value) return
     await init()
@@ -96,10 +42,10 @@ export const useSoundsStore = defineStore('sounds', () => {
       gameOverSynth.volume.value = -10
     }
     const now = Tone.now()
-    gameOverSynth.triggerAttackRelease('E4', 0.25, now)
-    gameOverSynth.triggerAttackRelease('D4', 0.25, now + 0.25)
-    gameOverSynth.triggerAttackRelease('C4', 0.25, now + 0.5)
-    gameOverSynth.triggerAttackRelease(['A3', 'E3', 'C3'], 1, now + 0.75)
+    gameOverSynth.triggerAttackRelease('E4', 0.2, now)
+    gameOverSynth.triggerAttackRelease('D4', 0.2, now + 0.2)
+    gameOverSynth.triggerAttackRelease('C4', 0.2, now + 0.4)
+    gameOverSynth.triggerAttackRelease(['A3', 'E3', 'C3'], 0.8, now + 0.6)
   }
 
   const playSuccess = async () => {
@@ -131,8 +77,6 @@ export const useSoundsStore = defineStore('sounds', () => {
     playSuccess,
     playError,
     playGameOver,
-    startMusic,
-    stopMusic,
     toggleMute
   }
 })
