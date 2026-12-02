@@ -119,17 +119,12 @@
 @layer base {
   html {
     height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
     background-color: var(--color-ocean-500);
     font-family: var(--font-sans);
     color: var(--color-ink);
   }
   body {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    overscroll-behavior: none;
+    height: 100%;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     @apply bg-ocean;
@@ -137,11 +132,18 @@
   button {
     cursor: pointer;
   }
+  @media (display-mode: standalone) {
+    html {
+      height: calc(100% + env(safe-area-inset-top));
+      overflow: hidden;
+    }
+  }
 }
 
 @layer components {
   /* ---------- Layout shells ---------- */
   #app {
+    position: relative;
     height: 100%;
     @apply bg-ocean;
     overflow: hidden;
