@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   points: number
+  restartDelay: number
 }>()
 </script>
 <template>
@@ -17,7 +18,8 @@ defineProps<{
       </div>
     </p>
     <p
-      class="uppercase text-4xl text-friend-2 font-medium mt-8 text-center opacity-0 animate-in [animation-delay:calc(600ms)]"
+      class="uppercase text-4xl text-friend-2 font-medium mt-8 text-center opacity-0 animate-in"
+      :style="{ animationDelay: `${restartDelay}ms` }"
     >
       riprova
   </p>

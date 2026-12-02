@@ -38,7 +38,12 @@ const sounds = useSoundsStore()
           :wrong="store.wrongAnswer"
           v-model="store.currentValue"
         />
-        <GameOverScreen v-if="store.isGameOver" :points="store.scores" @click="store.restartGame()" />
+        <GameOverScreen
+          v-if="store.isGameOver"
+          :points="store.scores"
+          :restart-delay="store.restartDelay"
+          @click="store.restartGame()"
+        />
 
         <!-- NUMPAD -->
         <section
