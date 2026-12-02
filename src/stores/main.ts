@@ -33,12 +33,14 @@ export const useStore = defineStore('counter', () => {
 
   const restartGame = () => {
     if (gameState.value === GameState.GAME_OVER) {
-      currentValue.value = -1
       answer.value = -1
       scores.value = 0
+      isAnswering.value = false
       correctAnswer.value = false
       wrongAnswer.value = false
-      gameState.value = GameState.START
+
+      currentValue.value = getRandomInt(1, 10)
+      gameState.value = GameState.PLAY
     }
   }
 
@@ -62,7 +64,7 @@ export const useStore = defineStore('counter', () => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER
           isAnswering.value = false
-        }, 1000)
+        }, 900)
       }
     }
   }
