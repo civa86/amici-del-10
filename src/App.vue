@@ -14,9 +14,7 @@ const sounds = useSoundsStore()
 </script>
 
 <template>
-  <div
-    class="app flex flex-col h-full place-items-center px-4 pt-[calc(env(safe-area-inset-top)+3rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]"
-  >
+  <div class="app flex flex-col h-full place-items-center px-4 py-16">
     <main
       class="relative grow flex w-full max-w-126 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
     >
@@ -76,7 +74,7 @@ const sounds = useSoundsStore()
   <button
     v-if="!store.isStart"
     type="button"
-    class="absolute top-[calc(env(safe-area-inset-top)+0.5rem)] left-3 grid size-9 place-items-center rounded-full bg-ink/20 text-white"
+    class="absolute top-4 left-3 grid size-9 place-items-center rounded-full bg-ink/20 text-white"
     aria-label="Ricomincia"
     @click="store.restartApp()"
   >
@@ -84,7 +82,7 @@ const sounds = useSoundsStore()
   </button>
   <button
     type="button"
-    class="absolute top-[calc(env(safe-area-inset-top)+0.5rem)] right-3 grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
+    class="absolute top-4 right-3 grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
     :class="sounds.muted ? 'text-white/60' : 'text-white'"
     :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
     :aria-pressed="sounds.muted"
@@ -92,7 +90,7 @@ const sounds = useSoundsStore()
   >
     <VolumeIcon class="size-6" :muted="sounds.muted" />
   </button>
-  <footer class="absolute right-2 bottom-[calc(env(safe-area-inset-bottom)+0.5rem)] text-white text-xs font-normal">
+  <footer class="absolute right-2 bottom-4 text-white text-xs font-normal">
     {{ store.appVersion }}
   </footer>
 </template>
