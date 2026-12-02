@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { useStore } from '@/stores/main'
+import { useSoundsStore } from '@/stores/sounds'
 import StartScreen from '@/components/StartScreen.vue'
 import GameScreen from '@/components/GameScreen.vue'
 import GameOverScreen from '@/components/GameOverScreen.vue'
 import NumberButton from '@/components/NumberButton.vue'
 import TitleBadge from '@/components/TitleBadge.vue'
+import VolumeIcon from '@/components/VolumeIcon.vue'
 
 const store = useStore()
+const sounds = useSoundsStore()
 </script>
 
 <template>
@@ -35,7 +38,12 @@ const store = useStore()
           :wrong="store.wrongAnswer"
           v-model="store.currentValue"
         />
-        <GameOverScreen v-if="store.isGameOver" :points="store.scores" @click="store.restartGame()" />
+        <GameOverScreen
+          v-if="store.isGameOver"
+          :points="store.scores"
+          :restart-delay="store.restartDelay"
+          @click="store.restartGame()"
+        />
 
         <!-- NUMPAD -->
         <section
@@ -62,6 +70,16 @@ const store = useStore()
       </div>
     </main>
   </div>
+  <button
+    type="button"
+    class="absolute top-2 right-2 grid size-9 place-items-center rounded-full transition-opacity"
+    :class="sounds.muted ? 'text-white/50' : 'text-white'"
+    :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
+    :aria-pressed="sounds.muted"
+    @click="sounds.toggleMute()"
+  >
+    <VolumeIcon class="size-6" :muted="sounds.muted" />
+  </button>
   <footer class="absolute right-2 bottom-2 text-white text-xs font-normal">
     {{ store.appVersion }}
   </footer>
