@@ -121,9 +121,6 @@
 }
 
 @layer base {
-  :root {
-    overscroll-behavior: none;
-  }
   html {
     height: 100dvh;
     font-family: var(--font-sans);
