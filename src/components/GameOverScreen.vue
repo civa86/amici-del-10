@@ -4,24 +4,22 @@ defineProps<{
 }>()
 </script>
 <template>
-  <section
-    class="min-w-0 h-full grow flex flex-col items-center justify-center gap-2.5 rounded border border-[rgba(125,250,176,0.28)] bg-[rgba(125,250,176,0.04)] px-3.5 py-3"
-  >
-    <div class="flex flex-col items-center justify-center text-fgdim">
-      <div class="uppercase">
-        <div class="text-warn mb-8 text-2xl text-center opacity-0 animate-in [animation-delay:calc(200ms)]">
-          hai perso
-        </div>
-
-        <div class="m-0 text-md text-fgdim">
-          <div class="opacity-0 animate-in [animation-delay:calc(400ms)]">
-            hai totalizzato <span class="text-fg">{{ points }} punti</span>.
-          </div>
-          <div class="text-fg text-3xl mt-8 text-center opacity-0 animate-in [animation-delay:calc(800ms)]">
-            riprova
-          </div>
-        </div>
-      </div>
+  <section class="text-ink-soft flex flex-1 flex-col items-center justify-center gap-4">
+    <div class="uppercase text-error text-3xl font-medium opacity-0 animate-in [animation-delay:calc(200ms)]">
+      hai perso
     </div>
+    <p class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(400ms)]">
+      <div class="score">
+        <span class="score-star">★</span>
+        <span>hai totalizzato</span>
+        <span id="score">{{ points }}</span>
+        <span>punti</span>
+      </div>
+    </p>
+    <p
+      class="uppercase text-4xl text-friend-2 font-medium mt-8 text-center opacity-0 animate-in [animation-delay:calc(600ms)]"
+    >
+      riprova
+  </p>
   </section>
 </template>
