@@ -125,7 +125,7 @@
     overscroll-behavior: none;
   }
   html {
-    height: 100vh;
+    height: 100dvh;
     font-family: var(--font-sans);
     color: var(--color-ink);
   }

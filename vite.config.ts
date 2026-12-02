@@ -22,7 +22,10 @@ export default defineConfig(({ command, mode }) => ({
         name: 'Gli Amici del 10',
         short_name: 'AmiciDel10',
         description: 'Gli Amici del 10: math game for children',
-        theme_color: '#7dfab0',
+        theme_color: '#3f8fcc',
+        background_color: '#3f8fcc',
+        display: 'standalone',
+        orientation: 'portrait',
         icons: [
           {
             src: 'pwa-192x192.png',
