@@ -74,8 +74,8 @@ const sounds = useSoundsStore()
   </div>
   <button
     type="button"
-    class="fixed top-[calc(env(safe-area-inset-top)+0.5rem)] right-2 grid size-9 place-items-center rounded-full transition-opacity"
-    :class="sounds.muted ? 'text-white/50' : 'text-white'"
+    class="fixed top-[calc(env(safe-area-inset-top)+0.5rem)] right-3 grid size-9 place-items-center rounded-full bg-ink/25 drop-shadow-sm transition-opacity"
+    :class="sounds.muted ? 'text-white/60' : 'text-white'"
     :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
     :aria-pressed="sounds.muted"
     @click="sounds.toggleMute()"
