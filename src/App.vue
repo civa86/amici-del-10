@@ -15,7 +15,7 @@ const sounds = useSoundsStore()
 <template>
   <div class="app flex flex-col min-h-dvh place-items-center px-4 py-12">
     <main
-      class="relative grow flex w-full max-w-104 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
+      class="relative grow flex w-full max-w-126 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
     >
       <div class="screen flex flex-1 flex-col gap-5">
         <header
