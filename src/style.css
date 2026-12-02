@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant standalone (@media (display-mode: standalone));
+
 @font-face {
   font-family: 'Fredoka';
   font-style: normal;
