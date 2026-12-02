@@ -37,17 +37,29 @@ export const useStore = defineStore('counter', () => {
     }
   }
 
+  const resetState = () => {
+    currentValue.value = -1
+    answer.value = -1
+    scores.value = 0
+    isAnswering.value = false
+    correctAnswer.value = false
+    wrongAnswer.value = false
+    canRestart.value = false
+    restartDelay.value = 0
+  }
+
   const restartGame = () => {
     if (gameState.value === GameState.GAME_OVER && canRestart.value) {
-      answer.value = -1
-      scores.value = 0
-      isAnswering.value = false
-      correctAnswer.value = false
-      wrongAnswer.value = false
-
+      resetState()
       currentValue.value = getRandomInt(1, 10)
       gameState.value = GameState.PLAY
     }
+  }
+
+  const restartApp = () => {
+    if (isAnswering.value) return
+    resetState()
+    gameState.value = GameState.START
   }
 
   const submitReponse = (responseNumber: number) => {
@@ -103,6 +115,7 @@ export const useStore = defineStore('counter', () => {
     // ACTIONS
     startGame,
     restartGame,
+    restartApp,
     submitReponse
   }
 })
