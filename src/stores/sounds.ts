@@ -2,6 +2,8 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import * as Tone from 'tone'
 
+Tone.setContext(new Tone.Context({ latencyHint: 'interactive', lookAhead: 0 }))
+
 export const useSoundsStore = defineStore('sounds', () => {
   const gameOverDuration = 1400
   const muted = ref(false)
@@ -10,7 +12,10 @@ export const useSoundsStore = defineStore('sounds', () => {
   let errorSynth: Tone.PolySynth | null = null
   let gameOverSynth: Tone.PolySynth | null = null
 
+  let ready = false
+
   const init = async () => {
+    if (ready && Tone.getContext().state === 'running') return
     await Tone.start()
     Tone.getDestination().mute = muted.value
     if (!successSynth) {
@@ -28,11 +33,6 @@ export const useSoundsStore = defineStore('sounds', () => {
       }).connect(distortion)
       errorSynth.volume.value = -12
     }
-  }
-
-  const playGameOver = async () => {
-    if (muted.value) return
-    await init()
     if (!gameOverSynth) {
       const reverb = new Tone.Freeverb({ roomSize: 0.85, dampening: 2500, wet: 0.4 }).toDestination()
       gameOverSynth = new Tone.PolySynth(Tone.Synth, {
@@ -41,6 +41,25 @@ export const useSoundsStore = defineStore('sounds', () => {
       }).connect(reverb)
       gameOverSynth.volume.value = -10
     }
+    ready = true
+  }
+
+  if (typeof window !== 'undefined') {
+    const unlock = () => {
+      init()
+      if (ready) {
+        window.removeEventListener('pointerdown', unlock, true)
+        window.removeEventListener('touchend', unlock, true)
+      }
+    }
+    window.addEventListener('pointerdown', unlock, true)
+    window.addEventListener('touchend', unlock, true)
+  }
+
+  const playGameOver = async () => {
+    if (muted.value) return
+    if (!ready) await init()
+    if (!gameOverSynth) return
     const now = Tone.now()
     gameOverSynth.triggerAttackRelease('E4', 0.2, now)
     gameOverSynth.triggerAttackRelease('D4', 0.2, now + 0.2)
@@ -50,7 +69,7 @@ export const useSoundsStore = defineStore('sounds', () => {
 
   const playSuccess = async () => {
     if (muted.value) return
-    await init()
+    if (!ready) await init()
     const now = Tone.now()
     successSynth?.triggerAttackRelease('E5', '16n', now)
     successSynth?.triggerAttackRelease('A5', '8n', now + 0.1)
@@ -58,7 +77,7 @@ export const useSoundsStore = defineStore('sounds', () => {
 
   const playError = async () => {
     if (muted.value) return
-    await init()
+    if (!ready) await init()
     const now = Tone.now()
     errorSynth?.triggerAttackRelease(['F2'], 0.3, now)
   }
