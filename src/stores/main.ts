@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { getRandomInt } from '@/utils'
+import { useSoundsStore } from '@/stores/sounds'
 
 enum GameState {
   START,
@@ -11,6 +12,7 @@ enum GameState {
 }
 
 export const useStore = defineStore('counter', () => {
+  const sounds = useSoundsStore()
   const appVersion = ref(import.meta.env.VITE_APP_VERSION)
   const gameState = ref<GameState>(GameState.START)
   const currentValue = ref(-1)
@@ -51,6 +53,7 @@ export const useStore = defineStore('counter', () => {
       if (currentValue.value + responseNumber === 10) {
         // Right Response: next turn
         correctAnswer.value = true
+        sounds.playSuccess()
         scores.value++
         setTimeout(() => {
           correctAnswer.value = false
@@ -60,6 +63,7 @@ export const useStore = defineStore('counter', () => {
       } else {
         // Wrong Response: game over
         wrongAnswer.value = true
+        sounds.playError()
         setTimeout(() => {
           wrongAnswer.value = false
           gameState.value = GameState.GAME_OVER
