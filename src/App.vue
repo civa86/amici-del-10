@@ -15,7 +15,7 @@ const sounds = useSoundsStore()
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-10 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center bg-ocean px-3 pt-[env(safe-area-inset-top)]"
+    class="fixed inset-x-0 top-0 z-10 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center bg-ocean px-4 pt-[env(safe-area-inset-top)]"
   >
     <button
       v-if="!store.isStart"
@@ -94,7 +94,7 @@ const sounds = useSoundsStore()
       </div>
     </main>
   </div>
-  <footer class="absolute right-2 bottom-4 text-white text-xs font-normal">
+  <footer class="absolute right-4 bottom-4 text-white text-xs font-normal">
     {{ store.appVersion }}
   </footer>
 </template>
