@@ -1,17 +1,5 @@
 @import 'tailwindcss';
 
-@custom-variant standalone (@media (display-mode: standalone));
-
-.remove-blur {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 11px;
-  z-index: 99;
-  pointer-events: none;
-  /* -webkit-background-clip: text;
-  background-clip: text; */
-}
-
 @font-face {
   font-family: 'Fredoka';
   font-style: normal;
@@ -143,12 +131,6 @@
   }
   button {
     cursor: pointer;
-  }
-  @media (display-mode: standalone) {
-    html {
-      height: calc(100% + env(safe-area-inset-top));
-      overflow: hidden;
-    }
   }
 }
 
