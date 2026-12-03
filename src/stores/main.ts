@@ -13,10 +13,30 @@ enum GameState {
   GAME_OVER
 }
 
+export enum GameLevel {
+  EASY,
+  NORMAL,
+  HARD
+}
+
+type GameLevelInfo = {
+  level: GameLevel
+  label: string
+  description?: string
+  colorKey: number
+}
+
+const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
+  [GameLevel.EASY]: { level: GameLevel.EASY, label: 'facile', description: 'I colori ti aiutano', colorKey: 2 },
+  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'normale', colorKey: 1 },
+  [GameLevel.HARD]: { level: GameLevel.HARD, label: 'difficile', description: 'corri contro il tempo', colorKey: 3 }
+}
+
 export const useStore = defineStore('counter', () => {
   const sounds = useSoundsStore()
   const appVersion = ref(import.meta.env.VITE_APP_VERSION)
   const gameState = ref<GameState>(GameState.START)
+  const gameLevel = ref<GameLevel>(GameLevel.NORMAL)
   const currentValue = ref(-1)
   const answer = ref(-1)
   const scores = ref(0)
@@ -25,13 +45,16 @@ export const useStore = defineStore('counter', () => {
   const wrongAnswer = ref(false)
   const canRestart = ref(false)
   const restartDelay = ref(0)
+  const gameLevels: Array<GameLevelInfo> = Object.values(GAME_LEVELS)
 
+  const currentLevel = computed(() => GAME_LEVELS[gameLevel.value])
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
   const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
 
-  const startGame = () => {
+  const startGame = (level: GameLevel) => {
     if (gameState.value === GameState.START) {
+      gameLevel.value = level
       gameState.value = GameState.PLAY
       currentValue.value = getRandomInt(1, 10)
     }
@@ -99,6 +122,8 @@ export const useStore = defineStore('counter', () => {
     // STATE
     appVersion,
     gameState,
+    gameLevel,
+    gameLevels,
     currentValue,
     answer,
     scores,
@@ -107,6 +132,7 @@ export const useStore = defineStore('counter', () => {
     restartDelay,
 
     // GETTERS
+    currentLevel,
     isStart,
     isPlaying,
     isGameOver,

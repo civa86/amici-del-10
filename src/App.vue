@@ -46,7 +46,12 @@ const sounds = useSoundsStore()
           v-if="store.isPlaying"
           class="flex items-center justify-between gap-3 opacity-0 animate-in [animation-delay:calc(100ms)]"
         >
-          <h1 class="title">Gli amici del <TitleBadge /></h1>
+          <div class="flex flex-col gap-1">
+            <h1 class="title">Gli amici del <TitleBadge /></h1>
+            <span class="text-xs font-medium uppercase text-(--pair)" :data-key="store.currentLevel.colorKey">
+              {{ store.currentLevel.label }}
+            </span>
+          </div>
           <div class="score">
             <span class="score-star" :class="{ 'is-celebrating': store.correctAnswer, 'is-failing': store.wrongAnswer }"
               >★</span
@@ -55,7 +60,7 @@ const sounds = useSoundsStore()
         </header>
 
         <!-- GAME SCREEN -->
-        <StartScreen v-if="store.isStart" @click="store.startGame()" />
+        <StartScreen v-if="store.isStart" @set-level="store.startGame" />
         <GameScreen
           v-if="store.isPlaying"
           :correct="store.correctAnswer"
