@@ -24,12 +24,19 @@ export type GameLevelInfo = {
   label: string
   description?: string
   colorKey: number
+  timeLimit?: number
 }
 
 const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
   [GameLevel.EASY]: { level: GameLevel.EASY, label: 'facile', description: 'I colori ti aiutano', colorKey: 2 },
   [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'normale', colorKey: 1 },
-  [GameLevel.HARD]: { level: GameLevel.HARD, label: 'difficile', description: 'corri contro il tempo', colorKey: 3 }
+  [GameLevel.HARD]: {
+    level: GameLevel.HARD,
+    label: 'difficile',
+    description: 'corri contro il tempo',
+    colorKey: 3,
+    timeLimit: 5000
+  }
 }
 
 const nextValue = createRandomPicker(1, 10)
@@ -48,6 +55,9 @@ export const useStore = defineStore('counter', () => {
   const wrongAnswer = ref(false)
   const canRestart = ref(false)
   const restartDelay = ref(0)
+  const timerKey = ref(0)
+  const timerRunning = ref(false)
+  let responseTimer: ReturnType<typeof setTimeout> | undefined
   const gameLevels: Array<GameLevelInfo> = Object.values(GAME_LEVELS)
 
   const currentLevel = computed(() => GAME_LEVELS[gameLevel.value])
@@ -56,15 +66,59 @@ export const useStore = defineStore('counter', () => {
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
   const colorCode = computed(() => (currentLevel.value.level === GameLevel.EASY ? currentValue.value : nextColor()))
 
+  const stopTimer = () => {
+    clearTimeout(responseTimer)
+    responseTimer = undefined
+    timerRunning.value = false
+  }
+
+  const startTimer = () => {
+    stopTimer()
+    const { timeLimit } = currentLevel.value
+    if (!timeLimit) return
+    timerKey.value++
+    timerRunning.value = true
+    responseTimer = setTimeout(timeOut, timeLimit)
+  }
+
+  const showNextValue = () => {
+    currentValue.value = nextValue()
+    startTimer()
+  }
+
+  const gameOver = () => {
+    wrongAnswer.value = true
+    sounds.playError()
+    setTimeout(() => {
+      wrongAnswer.value = false
+      gameState.value = GameState.GAME_OVER
+      restartDelay.value = sounds.muted ? 600 : sounds.gameOverDuration - FADE_IN_MS
+      canRestart.value = false
+      setTimeout(() => {
+        canRestart.value = true
+      }, restartDelay.value + FADE_IN_MS)
+      sounds.playGameOver()
+      isAnswering.value = false
+    }, 900)
+  }
+
+  const timeOut = () => {
+    timerRunning.value = false
+    if (gameState.value !== GameState.PLAY || isAnswering.value) return
+    isAnswering.value = true
+    gameOver()
+  }
+
   const startGame = (level: GameLevel) => {
     if (gameState.value === GameState.START) {
       gameLevel.value = level
       gameState.value = GameState.PLAY
-      currentValue.value = nextValue()
+      showNextValue()
     }
   }
 
   const resetState = () => {
+    stopTimer()
     currentValue.value = -1
     answer.value = -1
     scores.value = 0
@@ -78,8 +132,8 @@ export const useStore = defineStore('counter', () => {
   const restartGame = () => {
     if (gameState.value === GameState.GAME_OVER && canRestart.value) {
       resetState()
-      currentValue.value = nextValue()
       gameState.value = GameState.PLAY
+      showNextValue()
     }
   }
 
@@ -91,6 +145,7 @@ export const useStore = defineStore('counter', () => {
 
   const submitReponse = (responseNumber: number) => {
     if (gameState.value === GameState.PLAY && isAnswering.value === false) {
+      stopTimer()
       answer.value = responseNumber
       isAnswering.value = true
       if (currentValue.value + responseNumber === 10) {
@@ -100,24 +155,12 @@ export const useStore = defineStore('counter', () => {
         scores.value++
         setTimeout(() => {
           correctAnswer.value = false
-          currentValue.value = nextValue()
           isAnswering.value = false
+          showNextValue()
         }, 600)
       } else {
         // Wrong Response: game over
-        wrongAnswer.value = true
-        sounds.playError()
-        setTimeout(() => {
-          wrongAnswer.value = false
-          gameState.value = GameState.GAME_OVER
-          restartDelay.value = sounds.muted ? 600 : sounds.gameOverDuration - FADE_IN_MS
-          canRestart.value = false
-          setTimeout(() => {
-            canRestart.value = true
-          }, restartDelay.value + FADE_IN_MS)
-          sounds.playGameOver()
-          isAnswering.value = false
-        }, 900)
+        gameOver()
       }
     }
   }
@@ -134,6 +177,8 @@ export const useStore = defineStore('counter', () => {
     correctAnswer,
     wrongAnswer,
     restartDelay,
+    timerKey,
+    timerRunning,
 
     // GETTERS
     currentLevel,

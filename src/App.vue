@@ -58,6 +58,9 @@ const sounds = useSoundsStore()
           :correct="store.correctAnswer"
           :wrong="store.wrongAnswer"
           :color-code="store.colorCode"
+          :time-limit="store.currentLevel.timeLimit"
+          :timer-key="store.timerKey"
+          :timer-running="store.timerRunning"
           v-model="store.currentValue"
         />
         <GameOverScreen
