@@ -19,7 +19,7 @@ export enum GameLevel {
   HARD
 }
 
-type GameLevelInfo = {
+export type GameLevelInfo = {
   level: GameLevel
   label: string
   description?: string

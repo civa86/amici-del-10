@@ -27,7 +27,7 @@ const store = useStore()
         @click="emit('setLevel', info.level)"
       >
         <span class="uppercase">{{ info.label }}</span>
-        <span v-if="info.description" class="text-xs opacity-80">{{ info.description }}</span>
+        <span v-if="info.description" class="text-xs font-normal">{{ info.description }}</span>
       </button>
     </div>
   </section>

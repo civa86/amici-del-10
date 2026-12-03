@@ -1,9 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  points: number
+  scores: number
   restartDelay: number
 }>()
 </script>
+
 <template>
   <section class="text-ink-soft flex flex-1 flex-col items-center justify-center gap-4">
     <div class="uppercase text-error text-3xl font-medium opacity-0 animate-in [animation-delay:calc(200ms)]">
@@ -13,7 +14,7 @@ defineProps<{
       <div class="score">
         <span class="score-star">★</span>
         <span>hai totalizzato</span>
-        <span id="score">{{ points }}</span>
+        <span id="score">{{ scores }}</span>
         <span>punti</span>
       </div>
     </p>
