@@ -57,6 +57,7 @@ const sounds = useSoundsStore()
           v-if="store.isPlaying"
           :correct="store.correctAnswer"
           :wrong="store.wrongAnswer"
+          :color-code="store.colorCode"
           v-model="store.currentValue"
         />
         <GameOverScreen

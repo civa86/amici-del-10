@@ -51,6 +51,9 @@ export const useStore = defineStore('counter', () => {
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
   const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
+  const colorCode = computed(() =>
+    currentLevel.value.level === GameLevel.EASY ? currentValue.value : getRandomInt(0, 9)
+  )
 
   const startGame = (level: GameLevel) => {
     if (gameState.value === GameState.START) {
@@ -137,6 +140,7 @@ export const useStore = defineStore('counter', () => {
     isPlaying,
     isGameOver,
     isAnswering,
+    colorCode,
 
     // ACTIONS
     startGame,
