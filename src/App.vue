@@ -14,8 +14,30 @@ const sounds = useSoundsStore()
 </script>
 
 <template>
-  <div class="remove-blur bg-ocean" aria-hidden="true"></div>
-  <div class="app flex flex-col h-full place-items-center px-4 py-16">
+  <header
+    class="fixed inset-x-0 top-0 z-10 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center bg-ocean px-3 pt-[env(safe-area-inset-top)]"
+  >
+    <button
+      v-if="!store.isStart"
+      type="button"
+      class="grid size-9 place-items-center rounded-full bg-ink/20 text-white"
+      aria-label="Ricomincia"
+      @click="store.restartApp()"
+    >
+      <RestartIcon class="size-5" />
+    </button>
+    <button
+      type="button"
+      class="ml-auto grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
+      :class="sounds.muted ? 'text-white/60' : 'text-white'"
+      :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
+      :aria-pressed="sounds.muted"
+      @click="sounds.toggleMute()"
+    >
+      <VolumeIcon class="size-6" :muted="sounds.muted" />
+    </button>
+  </header>
+  <div class="app flex flex-col h-full place-items-center px-4 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-16">
     <main
       class="relative grow flex w-full max-w-126 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
     >
@@ -72,25 +94,6 @@ const sounds = useSoundsStore()
       </div>
     </main>
   </div>
-  <button
-    v-if="!store.isStart"
-    type="button"
-    class="absolute top-4 left-3 grid size-9 place-items-center rounded-full bg-ink/20 text-white"
-    aria-label="Ricomincia"
-    @click="store.restartApp()"
-  >
-    <RestartIcon class="size-5" />
-  </button>
-  <button
-    type="button"
-    class="absolute top-4 right-3 grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
-    :class="sounds.muted ? 'text-white/60' : 'text-white'"
-    :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
-    :aria-pressed="sounds.muted"
-    @click="sounds.toggleMute()"
-  >
-    <VolumeIcon class="size-6" :muted="sounds.muted" />
-  </button>
   <footer class="absolute right-2 bottom-4 text-white text-xs font-normal">
     {{ store.appVersion }}
   </footer>
