@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { getRandomInt } from '@/utils'
+import { createRandomPicker } from '@/utils'
 import { useSoundsStore } from '@/stores/sounds'
 
 const FADE_IN_MS = 500
@@ -32,6 +32,9 @@ const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
   [GameLevel.HARD]: { level: GameLevel.HARD, label: 'difficile', description: 'corri contro il tempo', colorKey: 3 }
 }
 
+const nextValue = createRandomPicker(1, 10)
+const nextColor = createRandomPicker(0, 9)
+
 export const useStore = defineStore('counter', () => {
   const sounds = useSoundsStore()
   const appVersion = ref(import.meta.env.VITE_APP_VERSION)
@@ -51,15 +54,13 @@ export const useStore = defineStore('counter', () => {
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
   const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
-  const colorCode = computed(() =>
-    currentLevel.value.level === GameLevel.EASY ? currentValue.value : getRandomInt(0, 9)
-  )
+  const colorCode = computed(() => (currentLevel.value.level === GameLevel.EASY ? currentValue.value : nextColor()))
 
   const startGame = (level: GameLevel) => {
     if (gameState.value === GameState.START) {
       gameLevel.value = level
       gameState.value = GameState.PLAY
-      currentValue.value = getRandomInt(1, 10)
+      currentValue.value = nextValue()
     }
   }
 
@@ -77,7 +78,7 @@ export const useStore = defineStore('counter', () => {
   const restartGame = () => {
     if (gameState.value === GameState.GAME_OVER && canRestart.value) {
       resetState()
-      currentValue.value = getRandomInt(1, 10)
+      currentValue.value = nextValue()
       gameState.value = GameState.PLAY
     }
   }
@@ -99,7 +100,7 @@ export const useStore = defineStore('counter', () => {
         scores.value++
         setTimeout(() => {
           correctAnswer.value = false
-          currentValue.value = getRandomInt(1, 10)
+          currentValue.value = nextValue()
           isAnswering.value = false
         }, 600)
       } else {

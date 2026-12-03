@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GameLevelInfo } from '@/stores/main'
+import TitleBadge from '@/components/TitleBadge.vue'
 
 defineProps<{
   isPlaying: boolean
