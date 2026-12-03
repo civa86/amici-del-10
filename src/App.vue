@@ -2,12 +2,12 @@
 import { useStore } from '@/stores/main'
 import { useSoundsStore } from '@/stores/sounds'
 import StartScreen from '@/components/StartScreen.vue'
+import GameHeader from '@/components/GameHeader.vue'
 import GameScreen from '@/components/GameScreen.vue'
 import GameOverScreen from '@/components/GameOverScreen.vue'
 import NumberButton from '@/components/NumberButton.vue'
-import TitleBadge from '@/components/TitleBadge.vue'
-import VolumeIcon from '@/components/VolumeIcon.vue'
-import RestartIcon from '@/components/RestartIcon.vue'
+import VolumeIcon from '@/components/Icons/VolumeIcon.vue'
+import RestartIcon from '@/components/Icons/RestartIcon.vue'
 
 const store = useStore()
 const sounds = useSoundsStore()
@@ -42,29 +42,30 @@ const sounds = useSoundsStore()
       class="relative grow flex w-full max-w-126 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
     >
       <div class="screen flex flex-1 flex-col gap-5">
-        <header
+        <!-- GAME HEADER -->
+        <GameHeader
           v-if="store.isPlaying"
-          class="flex items-center justify-between gap-3 opacity-0 animate-in [animation-delay:calc(100ms)]"
-        >
-          <h1 class="title">Gli amici del <TitleBadge /></h1>
-          <div class="score">
-            <span class="score-star" :class="{ 'is-celebrating': store.correctAnswer, 'is-failing': store.wrongAnswer }"
-              >★</span
-            ><span id="score">{{ store.scores }}</span>
-          </div>
-        </header>
-
+          :is-playing="store.isPlaying"
+          :correct="store.correctAnswer"
+          :wrong="store.wrongAnswer"
+          :levelInfo="store.currentLevel"
+          :scores="store.scores"
+        />
         <!-- GAME SCREEN -->
-        <StartScreen v-if="store.isStart" @click="store.startGame()" />
+        <StartScreen v-if="store.isStart" @set-level="store.startGame" />
         <GameScreen
           v-if="store.isPlaying"
           :correct="store.correctAnswer"
           :wrong="store.wrongAnswer"
+          :color-code="store.colorCode"
+          :time-limit="store.currentLevel.timeLimit"
+          :timer-key="store.timerKey"
+          :timer-running="store.timerRunning"
           v-model="store.currentValue"
         />
         <GameOverScreen
           v-if="store.isGameOver"
-          :points="store.scores"
+          :scores="store.scores"
           :restart-delay="store.restartDelay"
           @click="store.restartGame()"
         />
