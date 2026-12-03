@@ -14,6 +14,7 @@ const sounds = useSoundsStore()
 </script>
 
 <template>
+  <div class="remove-blur bg-ocean" aria-hidden="true"></div>
   <div class="app flex flex-col h-full place-items-center px-4 py-16">
     <main
       class="relative grow flex w-full max-w-126 flex-col gap-4 rounded-device bg-white shadow-device select-none p-4"
