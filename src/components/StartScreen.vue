@@ -20,7 +20,7 @@ const store = useStore()
     </div>
 
     <div class="w-2/3 mt-16 font-medium opacity-0 animate-in [animation-delay:calc(600ms)]">
-      <div class="mb-4 text-2xl text-center uppercase">{{ $t('LEVEL') }}</div>
+      <div class="mb-4 text-2xl text-center uppercase">{{ $t('DIFFICULTY') }}</div>
       <button
         v-for="info in store.gameLevels"
         :key="info.level"
