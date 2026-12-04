@@ -96,7 +96,15 @@ const sounds = useSoundsStore()
       </div>
     </main>
   </div>
-  <footer class="absolute right-4 bottom-4 text-white text-xs font-normal">
-    {{ store.appVersion }}
+  <footer class="absolute inset-x-4 bottom-4 flex items-center justify-between text-white text-xs font-normal">
+    <button
+      type="button"
+      class="rounded-full bg-ink/20 px-2.5 py-1 font-semibold uppercase"
+      :aria-label="store.locale"
+      @click="store.nextLocale()"
+    >
+      {{ store.locale }}
+    </button>
+    <span>{{ store.appVersion }}</span>
   </footer>
 </template>

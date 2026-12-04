@@ -1,5 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import { useStorage } from '@vueuse/core'
+import { availableLocales, DEFAULT_LOCALE, getBrowserLocale, i18n, isAvailableLocale } from '@/i18n'
 import { createRandomPicker } from '@/utils'
 import { useSoundsStore } from '@/stores/sounds'
 
@@ -59,6 +61,31 @@ export const useStore = defineStore('counter', () => {
   const timerRunning = ref(false)
   let responseTimer: ReturnType<typeof setTimeout> | undefined
   const gameLevels: Array<GameLevelInfo> = Object.values(GAME_LEVELS)
+  const storedLocale = useStorage<string | null>('locale', null)
+  const locale = ref<string>(
+    storedLocale.value && isAvailableLocale(storedLocale.value)
+      ? storedLocale.value
+      : (getBrowserLocale() ?? DEFAULT_LOCALE)
+  )
+
+  const applyLocale = (value: string) => {
+    locale.value = value
+    i18n.global.locale.value = value
+    document.documentElement.lang = value
+  }
+
+  const setLocale = (value: string) => {
+    if (!isAvailableLocale(value)) return
+    storedLocale.value = value
+    applyLocale(value)
+  }
+
+  const nextLocale = () => {
+    const index = availableLocales.indexOf(locale.value)
+    setLocale(availableLocales[(index + 1) % availableLocales.length] ?? DEFAULT_LOCALE)
+  }
+
+  applyLocale(locale.value)
 
   const currentLevel = computed(() => GAME_LEVELS[gameLevel.value])
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
@@ -179,6 +206,8 @@ export const useStore = defineStore('counter', () => {
     restartDelay,
     timerKey,
     timerRunning,
+    locale,
+    availableLocales,
 
     // GETTERS
     currentLevel,
@@ -189,6 +218,7 @@ export const useStore = defineStore('counter', () => {
     colorCode,
 
     // ACTIONS
+    nextLocale,
     startGame,
     restartGame,
     restartApp,
