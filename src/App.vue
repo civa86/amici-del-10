@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useStore } from '@/stores/main'
 import { useSoundsStore } from '@/stores/sounds'
 import StartScreen from '@/components/StartScreen.vue'
@@ -8,9 +9,14 @@ import GameOverScreen from '@/components/GameOverScreen.vue'
 import NumberButton from '@/components/NumberButton.vue'
 import VolumeIcon from '@/components/Icons/VolumeIcon.vue'
 import RestartIcon from '@/components/Icons/RestartIcon.vue'
+import FlagIcon from '@/components/Icons/FlagIcon.vue'
 
 const store = useStore()
 const sounds = useSoundsStore()
+
+const localeName = computed(
+  () => new Intl.DisplayNames([store.locale], { type: 'language' }).of(store.locale) ?? store.locale
+)
 </script>
 
 <template>
@@ -98,15 +104,16 @@ const sounds = useSoundsStore()
       </div>
     </main>
   </div>
-  <footer class="absolute inset-x-0 bottom-4 px-4 text-white text-xs font-normal">
+  <footer class="absolute inset-x-0 bottom-8 px-4 text-white text-xs font-normal">
     <div class="mx-auto flex w-full max-w-126 items-center justify-between">
       <button
         type="button"
-        class="rounded-full bg-ink/20 px-2.5 py-1 font-semibold uppercase"
-        :aria-label="store.locale"
+        class="block overflow-hidden rounded-[3px] shadow-sm ring-1 ring-white/40"
+        :aria-label="localeName"
+        :title="localeName"
         @click="store.nextLocale()"
       >
-        {{ store.locale }}
+        <FlagIcon class="block h-4 w-6" :locale="store.locale" />
       </button>
       <span>{{ store.appVersion }}</span>
     </div>
