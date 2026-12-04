@@ -27,9 +27,9 @@ export default defineConfig(({ command, mode }) => ({
       },
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Gli Amici del 10',
+        name: 'Amici del 10',
         short_name: 'AmiciDel10',
-        description: 'Gli Amici del 10: math game for children',
+        description: 'Amici del 10: math game for children',
         theme_color: '#3f8fcc',
         background_color: '#3f8fcc',
         display: 'standalone',
