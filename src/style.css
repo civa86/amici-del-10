@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant standalone (@media (display-mode: standalone));
+
 @font-face {
   font-family: 'Fredoka';
   font-style: normal;
@@ -331,6 +333,19 @@
     color: var(--color-error);
     background: white;
     box-shadow: var(--shadow-badge);
+  }
+
+  @media (max-height: 720px) {
+    .display {
+      padding: 1rem;
+    }
+    .number {
+      font-size: clamp(5rem, 24vw, 6rem);
+    }
+    .key {
+      height: 3.5rem;
+      font-size: 1.6rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
