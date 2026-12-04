@@ -55,6 +55,7 @@ export const useStore = defineStore('counter', () => {
   const gameState = ref<GameState>(GameState.START)
   const gameLevel = ref<GameLevel>(GameLevel.NORMAL)
   const currentValue = ref(-1)
+  const colorCode = ref(-1)
   const answer = ref(-1)
   const scores = ref(0)
   const isAnswering = ref(false)
@@ -96,7 +97,6 @@ export const useStore = defineStore('counter', () => {
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
   const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
-  const colorCode = computed(() => (currentLevel.value.level === GameLevel.EASY ? currentValue.value : nextColor()))
 
   const stopTimer = () => {
     clearTimeout(responseTimer)
@@ -115,6 +115,7 @@ export const useStore = defineStore('counter', () => {
 
   const showNextValue = () => {
     currentValue.value = nextValue()
+    colorCode.value = currentLevel.value.level === GameLevel.EASY ? currentValue.value : nextColor()
     startTimer()
   }
 
@@ -153,6 +154,7 @@ export const useStore = defineStore('counter', () => {
   const resetState = () => {
     stopTimer()
     currentValue.value = -1
+    colorCode.value = -1
     answer.value = -1
     scores.value = 0
     isAnswering.value = false
