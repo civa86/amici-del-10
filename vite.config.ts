@@ -49,6 +49,12 @@ export default defineConfig(({ command, mode }) => ({
       }
     })
   ],
+  server: {
+    host: true
+  },
+  preview: {
+    host: true
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

@@ -104,7 +104,7 @@ const localeName = computed(
       </div>
     </main>
   </div>
-  <footer class="absolute inset-x-0 bottom-8 px-4 text-white text-xs font-normal">
+  <footer class="absolute inset-x-0 bottom-3 px-4 text-white text-xs font-normal">
     <div class="mx-auto flex w-full max-w-126 items-center justify-between">
       <button
         type="button"
