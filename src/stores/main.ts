@@ -138,6 +138,7 @@ export const useStore = defineStore('counter', () => {
     timerRunning.value = false
     if (gameState.value !== GameState.PLAY || isAnswering.value) return
     isAnswering.value = true
+    answer.value = -1
     gameOver()
   }
 
