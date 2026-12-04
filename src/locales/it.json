@@ -1,0 +1,15 @@
+{
+  "SCORES": "punti",
+  "DIFFICULTY": "difficoltà",
+  "TRY_AGAIN": "riprova",
+  "APP_TITLE": "Gli amici del",
+  "START_INSTRUCTIONS_1": " Leggi il numero sullo schermo",
+  "START_INSTRUCTIONS_2": "e trova il suo amico del",
+  "GAME_OVER_YOU_LOOSE": "hai perso",
+  "GAME_OVER_TOTALIZED": "hai totalizzato",
+  "DIFFICULTY_EASY": "facile",
+  "DIFFICULTY_EASY_DESCRIPTION": "I colori ti aiutano",
+  "DIFFICULTY_NORMAL": "normale",
+  "DIFFICULTY_HARD": "difficile",
+  "DIFFICULTY_HARD_DESCRIPTION": "corri contro il tempo"
+}

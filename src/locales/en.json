@@ -1,0 +1,15 @@
+{
+  "SCORES": "points",
+  "DIFFICULTY": "difficulty",
+  "TRY_AGAIN": "try again",
+  "APP_TITLE": "The Friends of",
+  "START_INSTRUCTIONS_1": "Read the number on the screen",
+  "START_INSTRUCTIONS_2": "and find its friend of",
+  "GAME_OVER_YOU_LOOSE": "you lost",
+  "GAME_OVER_TOTALIZED": "you scored",
+  "DIFFICULTY_EASY": "easy",
+  "DIFFICULTY_EASY_DESCRIPTION": "Colors help you",
+  "DIFFICULTY_NORMAL": "normal",
+  "DIFFICULTY_HARD": "hard",
+  "DIFFICULTY_HARD_DESCRIPTION": "race against the clock"
+}

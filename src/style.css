@@ -265,6 +265,44 @@
   }
 
   /* ---------- Wrong answer: key + number turn coral, "no" shake ---------- */
+  .timer {
+    position: absolute;
+    inset: auto 1.5rem 1.25rem;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: rgb(31 95 158 / 0.1);
+  }
+  .timer-bar {
+    height: 100%;
+    border-radius: inherit;
+    transform-origin: left;
+    background-color: var(--color-ocean-600);
+    animation: timer-countdown linear forwards;
+  }
+  .timer-bar.is-paused {
+    animation-play-state: paused;
+  }
+  @keyframes timer-countdown {
+    from {
+      transform: scaleX(1);
+    }
+    45% {
+      background-color: var(--color-ocean-600);
+    }
+    50%,
+    70% {
+      background-color: var(--color-friend-0);
+    }
+    80% {
+      background-color: var(--color-error);
+    }
+    to {
+      transform: scaleX(0);
+      background-color: var(--color-error);
+    }
+  }
+
   .display.is-failing {
     background-color: var(--color-error-soft);
   }

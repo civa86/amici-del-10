@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { VitePWA } from 'vite-plugin-pwa'
+import checker from 'vite-plugin-checker'
 
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => ({
@@ -12,6 +13,13 @@ export default defineConfig(({ command, mode }) => ({
     vue(),
     vueDevTools(),
     tailwindcss(),
+    checker({
+      eslint: {
+        lintCommand: 'eslint .',
+        useFlatConfig: true
+      },
+      overlay: { initialIsOpen: 'error', position: 'br' }
+    }),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: {

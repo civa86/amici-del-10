@@ -1,42 +1,64 @@
-# amici-del-10
+# Gli Amici Del 10
 
-This template should help get you started developing with Vue 3 in Vite.
+<img src="src/assets/icon.png" alt="Gli Amici del 10 icon" width="64" align="right" />
 
-## Recommended IDE Setup
+A math game for children.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+It helps kids quickly find the pairs of numbers that add up to ten.
 
-## Recommended Browser Setup
+## Install
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+The game runs in the browser, no app store needed.
 
-## Type Support for `.vue` Imports in TS
+Open **[civa86.github.io/amici-del-10](https://civa86.github.io/amici-del-10/)** on your phone, tablet or computer and start playing.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+#### Add it to the home screen
 
-## Customize configuration
+Installed on the home screen, the game opens full screen like a native app, with its own icon.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+**iPhone / iPad (Safari)**
 
-## Project Setup
+1. Open the link in **Safari**.
+2. Tap the **Share** button.
+3. Choose **Add to Home Screen**.
+4. Make sure **Open as Web App** is on, then tap **Add**.
+
+**Android (Chrome)**
+
+1. Open the link in **Chrome**.
+2. Tap the **⋮** menu in the top-right corner.
+3. Choose **Install app** (or **Add to Home screen**).
+4. Confirm with **Install**.
+
+**Desktop (Chrome / Edge)**
+
+1. Open the link.
+2. Click the **install** icon at the right of the address bar.
+3. Confirm with **Install**.
+
+> After a new version is released, close and reopen the app to load it.
+
+## Development Setup
+
+#### Requirements
+
+- NodeJS >=24.12.0
+- Yarn 1.22.22
+- ImageMagick 7
+
+#### Usage
 
 ```sh
-npm install
+# Install dependencies
+yarn install
+# Generate Icons
+yarn icons
+# Compile and Hot-Reload for Development
+yarn dev
 ```
 
-### Compile and Hot-Reload for Development
+## Release
 
-```sh
-npm run dev
-```
+Release of new versions are managed with **git flow**
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+Merge a release on the **main** branch will trigger the GitHub Action that will build and deploy the application under GitHub Pages hosting.
