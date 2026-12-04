@@ -77,6 +77,7 @@ const sounds = useSoundsStore()
         >
           <NumberButton
             v-for="i in 9"
+            :key="`num-button-${i}`"
             :wrong="store.wrongAnswer"
             :wait="store.isAnswering"
             :answer="store.answer"

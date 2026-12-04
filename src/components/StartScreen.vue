@@ -11,13 +11,15 @@ const store = useStore()
 
 <template>
   <section class="text-ink-soft flex flex-1 flex-col items-center justify-center gap-1">
-    <p class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(200ms)]">Leggi il numero sullo schermo</p>
-    <p class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(400ms)]">
+    <div class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(200ms)]">
+      Leggi il numero sullo schermo
+    </div>
+    <div class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(400ms)]">
       e trova il suo amico del <TitleBadge />
-    </p>
+    </div>
 
     <div class="w-2/3 mt-16 font-medium opacity-0 animate-in [animation-delay:calc(600ms)]">
-      <p class="mb-4 text-2xl text-center">LIVELLO</p>
+      <div class="mb-4 text-2xl text-center">LIVELLO</div>
       <button
         v-for="info in store.gameLevels"
         :key="info.level"
