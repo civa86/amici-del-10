@@ -1,0 +1,15 @@
+{
+  "SCORES": "points",
+  "LEVEL": "niveau",
+  "TRY_AGAIN": "réessaie",
+  "APP_TITLE": "Les amis du",
+  "START_INSTRUCTIONS_1": "Lis le nombre à l'écran",
+  "START_INSTRUCTIONS_2": "et trouve son ami du",
+  "GAME_OVER_YOU_LOOSE": "tu as perdu",
+  "GAME_OVER_TOTALIZED": "tu as marqué",
+  "LEVEL_EASY": "facile",
+  "LEVEL_EASY_DESCRIPTION": "Les couleurs t'aident",
+  "LEVEL_NORMAL": "normal",
+  "LEVEL_HARD": "difficile",
+  "LEVEL_HARD_DESCRIPTION": "cours contre la montre"
+}

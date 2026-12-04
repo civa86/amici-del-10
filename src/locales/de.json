@@ -1,0 +1,15 @@
+{
+  "SCORES": "Punkte",
+  "LEVEL": "Stufe",
+  "TRY_AGAIN": "nochmal",
+  "APP_TITLE": "Die Freunde der",
+  "START_INSTRUCTIONS_1": "Lies die Zahl auf dem Bildschirm",
+  "START_INSTRUCTIONS_2": "und finde ihren Freund der",
+  "GAME_OVER_YOU_LOOSE": "verloren",
+  "GAME_OVER_TOTALIZED": "du hast",
+  "LEVEL_EASY": "leicht",
+  "LEVEL_EASY_DESCRIPTION": "Die Farben helfen dir",
+  "LEVEL_NORMAL": "normal",
+  "LEVEL_HARD": "schwer",
+  "LEVEL_HARD_DESCRIPTION": "lauf gegen die Zeit"
+}

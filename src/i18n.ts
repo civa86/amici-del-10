@@ -8,7 +8,14 @@ const messages: Record<string, DefineLocaleMessage> = Object.fromEntries(
   Object.entries(modules).map(([path, content]) => [path.replace(/^.*\/(.+)\.json$/, '$1'), content])
 )
 
-export const availableLocales: Array<string> = Object.keys(messages)
+const LOCALES_ORDER: Array<string> = ['it', 'en', 'fr', 'es', 'de']
+
+const localeRank = (locale: string): number => {
+  const index = LOCALES_ORDER.indexOf(locale)
+  return index === -1 ? LOCALES_ORDER.length : index
+}
+
+export const availableLocales: Array<string> = Object.keys(messages).sort((a, b) => localeRank(a) - localeRank(b))
 
 export const isAvailableLocale = (locale?: string | null): boolean =>
   Boolean(locale && availableLocales.includes(locale))
