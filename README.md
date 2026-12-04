@@ -1,6 +1,6 @@
-# Gli Amici Del 10
+# Amici Del 10
 
-<img src="src/assets/icon.png" alt="Gli Amici del 10 icon" width="64" align="right" />
+<img src="src/assets/icon.png" alt="Amici del 10 icon" width="64" align="right" />
 
 A math game for children.
 
