@@ -15,9 +15,9 @@ defineProps<{
   <header class="flex items-center justify-between gap-3 opacity-0 animate-in [animation-delay:calc(100ms)]">
     <h1 class="title">
       <span class="flex flex-col gap-1">
-        <span>Gli amici del</span>
+        <span>{{ $t('APP_TITLE') }}</span>
         <span class="text-xs font-medium uppercase text-(--pair)" :data-key="levelInfo.colorKey">
-          {{ levelInfo.label }}
+          {{ $t(levelInfo.label) }}
         </span>
       </span>
       <TitleBadge />

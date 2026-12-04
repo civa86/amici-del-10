@@ -17,25 +17,27 @@ const sounds = useSoundsStore()
   <header
     class="fixed inset-x-0 top-0 z-10 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center bg-ocean px-4 pt-[env(safe-area-inset-top)]"
   >
-    <button
-      v-if="!store.isStart"
-      type="button"
-      class="grid size-9 place-items-center rounded-full bg-ink/20 text-white"
-      aria-label="Ricomincia"
-      @click="store.restartApp()"
-    >
-      <RestartIcon class="size-5" />
-    </button>
-    <button
-      type="button"
-      class="ml-auto grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
-      :class="sounds.muted ? 'text-white/60' : 'text-white'"
-      :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
-      :aria-pressed="sounds.muted"
-      @click="sounds.toggleMute()"
-    >
-      <VolumeIcon class="size-6" :muted="sounds.muted" />
-    </button>
+    <div class="mx-auto flex w-full max-w-126 items-center">
+      <button
+        v-if="!store.isStart"
+        type="button"
+        class="grid size-9 place-items-center rounded-full bg-ink/20 text-white"
+        aria-label="Ricomincia"
+        @click="store.restartApp()"
+      >
+        <RestartIcon class="size-5" />
+      </button>
+      <button
+        type="button"
+        class="ml-auto grid size-9 place-items-center rounded-full bg-ink/20 transition-opacity"
+        :class="sounds.muted ? 'text-white/60' : 'text-white'"
+        :aria-label="sounds.muted ? 'Attiva audio' : 'Disattiva audio'"
+        :aria-pressed="sounds.muted"
+        @click="sounds.toggleMute()"
+      >
+        <VolumeIcon class="size-6" :muted="sounds.muted" />
+      </button>
+    </div>
   </header>
   <div class="app flex flex-col h-full place-items-center px-4 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-16">
     <main
@@ -96,15 +98,17 @@ const sounds = useSoundsStore()
       </div>
     </main>
   </div>
-  <footer class="absolute inset-x-4 bottom-4 flex items-center justify-between text-white text-xs font-normal">
-    <button
-      type="button"
-      class="rounded-full bg-ink/20 px-2.5 py-1 font-semibold uppercase"
-      :aria-label="store.locale"
-      @click="store.nextLocale()"
-    >
-      {{ store.locale }}
-    </button>
-    <span>{{ store.appVersion }}</span>
+  <footer class="absolute inset-x-0 bottom-4 px-4 text-white text-xs font-normal">
+    <div class="mx-auto flex w-full max-w-126 items-center justify-between">
+      <button
+        type="button"
+        class="rounded-full bg-ink/20 px-2.5 py-1 font-semibold uppercase"
+        :aria-label="store.locale"
+        @click="store.nextLocale()"
+      >
+        {{ store.locale }}
+      </button>
+      <span>{{ store.appVersion }}</span>
+    </div>
   </footer>
 </template>

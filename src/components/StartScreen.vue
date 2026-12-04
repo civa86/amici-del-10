@@ -12,14 +12,15 @@ const store = useStore()
 <template>
   <section class="text-ink-soft flex flex-1 flex-col items-center justify-center gap-1">
     <div class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(200ms)]">
-      Leggi il numero sullo schermo
+      {{ $t('START_INSTRUCTIONS_1') }}
     </div>
     <div class="text-xl font-medium opacity-0 animate-in [animation-delay:calc(400ms)]">
-      e trova il suo amico del <TitleBadge />
+      {{ $t('START_INSTRUCTIONS_2') }}
+      <TitleBadge />
     </div>
 
     <div class="w-2/3 mt-16 font-medium opacity-0 animate-in [animation-delay:calc(600ms)]">
-      <div class="mb-4 text-2xl text-center">LIVELLO</div>
+      <div class="mb-4 text-2xl text-center uppercase">{{ $t('LEVEL') }}</div>
       <button
         v-for="info in store.gameLevels"
         :key="info.level"
@@ -28,8 +29,8 @@ const store = useStore()
         :data-key="info.colorKey"
         @click="emit('setLevel', info.level)"
       >
-        <span class="uppercase">{{ info.label }}</span>
-        <span v-if="info.description" class="text-xs font-normal">{{ info.description }}</span>
+        <span class="uppercase">{{ $t(info.label) }}</span>
+        <span v-if="info.description" class="text-xs font-normal">{{ $t(info.description) }}</span>
       </button>
     </div>
   </section>

@@ -1,1 +1,15 @@
-{}
+{
+  "SCORES": "punti",
+  "LEVEL": "livello",
+  "TRY_AGAIN": "riprova",
+  "APP_TITLE": "Gli amici del",
+  "START_INSTRUCTIONS_1": " Leggi il numero sullo schermo",
+  "START_INSTRUCTIONS_2": "e trova il suo amico del",
+  "GAME_OVER_YOU_LOOSE": "hai perso",
+  "GAME_OVER_TOTALIZED": "hai totalizzato",
+  "LEVEL_EASY": "facile",
+  "LEVEL_EASY_DESCRIPTION": "I colori ti aiutano",
+  "LEVEL_NORMAL": "normale",
+  "LEVEL_HARD": "difficile",
+  "LEVEL_HARD_DESCRIPTION": "corri contro il tempo"
+}

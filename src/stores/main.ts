@@ -30,12 +30,12 @@ export type GameLevelInfo = {
 }
 
 const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
-  [GameLevel.EASY]: { level: GameLevel.EASY, label: 'facile', description: 'I colori ti aiutano', colorKey: 2 },
-  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'normale', colorKey: 1 },
+  [GameLevel.EASY]: { level: GameLevel.EASY, label: 'LEVEL_EASY', description: 'LEVEL_EASY_DESCRIPTION', colorKey: 2 },
+  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'LEVEL_NORMAL', colorKey: 1 },
   [GameLevel.HARD]: {
     level: GameLevel.HARD,
-    label: 'difficile',
-    description: 'corri contro il tempo',
+    label: 'LEVEL_HARD',
+    description: 'LEVEL_HARD_DESCRIPTION',
     colorKey: 3,
     timeLimit: 5000
   }
