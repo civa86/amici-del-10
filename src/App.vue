@@ -7,6 +7,7 @@ import GameHeader from '@/components/GameHeader.vue'
 import GameScreen from '@/components/GameScreen.vue'
 import GameOverScreen from '@/components/GameOverScreen.vue'
 import NumberButton from '@/components/NumberButton.vue'
+import WinPopup from '@/components/WinPopup.vue'
 import VolumeIcon from '@/components/Icons/VolumeIcon.vue'
 import RestartIcon from '@/components/Icons/RestartIcon.vue'
 import FlagIcon from '@/components/Icons/FlagIcon.vue'
@@ -118,4 +119,11 @@ const localeName = computed(
       <span>{{ store.appVersion }}</span>
     </div>
   </footer>
+  <WinPopup
+    v-if="store.isPaused"
+    :scores="store.scores"
+    :next-level="store.nextLevel"
+    @next-level="store.goToNextLevel()"
+    @continue="store.continueGame()"
+  />
 </template>

@@ -75,6 +75,16 @@ export const useSoundsStore = defineStore('sounds', () => {
     successSynth?.triggerAttackRelease('A5', '8n', now + 0.1)
   }
 
+  const playWin = async () => {
+    if (muted.value) return
+    if (!ready) await init()
+    const now = Tone.now()
+    successSynth?.triggerAttackRelease('C5', '16n', now)
+    successSynth?.triggerAttackRelease('E5', '16n', now + 0.1)
+    successSynth?.triggerAttackRelease('G5', '16n', now + 0.2)
+    successSynth?.triggerAttackRelease(['C6', 'E6'], '4n', now + 0.3)
+  }
+
   const playError = async () => {
     if (muted.value) return
     if (!ready) await init()
@@ -94,6 +104,7 @@ export const useSoundsStore = defineStore('sounds', () => {
 
     // ACTIONS
     playSuccess,
+    playWin,
     playError,
     playGameOver,
     toggleMute

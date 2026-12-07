@@ -11,5 +11,10 @@
   "DIFFICULTY_EASY_DESCRIPTION": "Colors help you",
   "DIFFICULTY_NORMAL": "normal",
   "DIFFICULTY_HARD": "hard",
-  "DIFFICULTY_HARD_DESCRIPTION": "race against the clock"
+  "DIFFICULTY_HARD_DESCRIPTION": "race against the clock",
+  "WIN_TITLE": "well done!",
+  "WIN_SCORED": "you scored {score} points",
+  "WIN_NEXT_LEVEL": "try the next level",
+  "WIN_VERY_GOOD": "you are very good!",
+  "WIN_CONTINUE": "keep playing"
 }
