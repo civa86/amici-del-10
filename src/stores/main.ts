@@ -37,15 +37,15 @@ const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
     label: 'DIFFICULTY_EASY',
     description: 'DIFFICULTY_EASY_DESCRIPTION',
     colorKey: 2,
-    winScore: 10
+    winScore: 2
   },
-  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'DIFFICULTY_NORMAL', colorKey: 1, winScore: 15 },
+  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'DIFFICULTY_NORMAL', colorKey: 1, winScore: 2 },
   [GameLevel.HARD]: {
     level: GameLevel.HARD,
     label: 'DIFFICULTY_HARD',
     description: 'DIFFICULTY_HARD_DESCRIPTION',
     colorKey: 3,
-    winScore: 20,
+    winScore: 2,
     timeLimit: 5000
   }
 }

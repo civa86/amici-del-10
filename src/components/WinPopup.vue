@@ -4,6 +4,7 @@ import type { GameLevelInfo } from '@/stores/main'
 
 defineProps<{
   scores: number
+  currentLevel: GameLevelInfo
   nextLevel?: GameLevelInfo
 }>()
 
@@ -31,14 +32,28 @@ const emit = defineEmits<{
         <button
           v-if="nextLevel"
           type="button"
-          class="key mb-2 text-lg w-full text-center flex flex-col justify-center"
+          class="key mb-2 text-lg w-full text-center flex flex-col justify-center bg-ocean-100"
           :data-key="nextLevel.colorKey"
           @click="emit('nextLevel')"
         >
-          <span class="uppercase">{{ $t(nextLevel.label) }}</span>
+          <span class="uppercase">{{ $t('WIN_GO_TO', { level: $t(nextLevel.label) }) }}</span>
           <span v-if="nextLevel.description" class="text-xs font-normal">{{ $t(nextLevel.description) }}</span>
         </button>
-        <button type="button" class="key text-lg w-full text-center uppercase" @click="emit('continue')">
+        <button
+          v-if="nextLevel"
+          type="button"
+          class="key text-lg font-normal w-full text-center flex flex-col justify-center text-ink-soft"
+          @click="emit('continue')"
+        >
+          <span class="uppercase">{{ $t('WIN_STAY', { level: $t(currentLevel.label) }) }}</span>
+        </button>
+        <button
+          v-else
+          type="button"
+          class="key text-lg w-full text-center uppercase bg-ocean-100"
+          data-key="1"
+          @click="emit('continue')"
+        >
           {{ $t('WIN_CONTINUE') }}
         </button>
       </div>

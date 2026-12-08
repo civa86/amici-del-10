@@ -15,6 +15,8 @@
   "WIN_TITLE": "well done!",
   "WIN_SCORED": "you scored {score} points",
   "WIN_NEXT_LEVEL": "try the next level",
-  "WIN_VERY_GOOD": "you are very good!",
+  "WIN_VERY_GOOD": "you're awesome!",
+  "WIN_GO_TO": "move to {level}",
+  "WIN_STAY": "continue with {level}",
   "WIN_CONTINUE": "keep playing"
 }

@@ -122,6 +122,7 @@ const localeName = computed(
   <WinPopup
     v-if="store.isPaused"
     :scores="store.scores"
+    :current-level="store.currentLevel"
     :next-level="store.nextLevel"
     @next-level="store.goToNextLevel()"
     @continue="store.continueGame()"
