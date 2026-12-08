@@ -11,5 +11,12 @@
   "DIFFICULTY_EASY_DESCRIPTION": "I colori ti aiutano",
   "DIFFICULTY_NORMAL": "normale",
   "DIFFICULTY_HARD": "difficile",
-  "DIFFICULTY_HARD_DESCRIPTION": "corri contro il tempo"
+  "DIFFICULTY_HARD_DESCRIPTION": "corri contro il tempo",
+  "WIN_TITLE": "bravo!",
+  "WIN_SCORED": "hai fatto {score} punti",
+  "WIN_NEXT_LEVEL": "prova il livello successivo",
+  "WIN_VERY_GOOD": "sei troppo forte!",
+  "WIN_GO_TO": "passa a {level}",
+  "WIN_STAY": "continua con {level}",
+  "WIN_CONTINUE": "continua a giocare"
 }

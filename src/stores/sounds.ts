@@ -4,6 +4,8 @@ import * as Tone from 'tone'
 
 Tone.setContext(new Tone.Context({ latencyHint: 'interactive', lookAhead: 0 }))
 
+const SCHEDULE_AHEAD = 0.03
+
 export const useSoundsStore = defineStore('sounds', () => {
   const gameOverDuration = 1400
   const muted = ref(false)
@@ -21,9 +23,9 @@ export const useSoundsStore = defineStore('sounds', () => {
     if (!successSynth) {
       successSynth = new Tone.PolySynth(Tone.Synth, {
         oscillator: { type: 'triangle' },
-        envelope: { attack: 0.005, decay: 0.15, sustain: 0.1, release: 0.4 }
+        envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.25 }
       }).toDestination()
-      successSynth.volume.value = 0
+      successSynth.volume.value = -8
     }
     if (!errorSynth) {
       const distortion = new Tone.Distortion(1).toDestination()
@@ -58,9 +60,9 @@ export const useSoundsStore = defineStore('sounds', () => {
 
   const playGameOver = async () => {
     if (muted.value) return
-    if (!ready) await init()
+    await init()
     if (!gameOverSynth) return
-    const now = Tone.now()
+    const now = Tone.now() + SCHEDULE_AHEAD
     gameOverSynth.triggerAttackRelease('E4', 0.2, now)
     gameOverSynth.triggerAttackRelease('D4', 0.2, now + 0.2)
     gameOverSynth.triggerAttackRelease('C4', 0.2, now + 0.4)
@@ -69,16 +71,26 @@ export const useSoundsStore = defineStore('sounds', () => {
 
   const playSuccess = async () => {
     if (muted.value) return
-    if (!ready) await init()
-    const now = Tone.now()
-    successSynth?.triggerAttackRelease('E5', '16n', now)
-    successSynth?.triggerAttackRelease('A5', '8n', now + 0.1)
+    await init()
+    const now = Tone.now() + SCHEDULE_AHEAD
+    successSynth?.triggerAttackRelease('E5', 0.05, now)
+    successSynth?.triggerAttackRelease('A5', 0.1, now + 0.07)
+  }
+
+  const playWin = async () => {
+    if (muted.value) return
+    await init()
+    const now = Tone.now() + SCHEDULE_AHEAD
+    successSynth?.triggerAttackRelease('C5', '16n', now)
+    successSynth?.triggerAttackRelease('E5', '16n', now + 0.1)
+    successSynth?.triggerAttackRelease('G5', '16n', now + 0.2)
+    successSynth?.triggerAttackRelease(['C6', 'E6'], '4n', now + 0.3)
   }
 
   const playError = async () => {
     if (muted.value) return
-    if (!ready) await init()
-    const now = Tone.now()
+    await init()
+    const now = Tone.now() + SCHEDULE_AHEAD
     errorSynth?.triggerAttackRelease(['F2'], 0.3, now)
   }
 
@@ -94,6 +106,7 @@ export const useSoundsStore = defineStore('sounds', () => {
 
     // ACTIONS
     playSuccess,
+    playWin,
     playError,
     playGameOver,
     toggleMute

@@ -10,6 +10,7 @@ const FADE_IN_MS = 500
 enum GameState {
   START,
   PLAY,
+  PAUSE,
   WAIT,
   FINISH,
   GAME_OVER
@@ -26,6 +27,7 @@ export type GameLevelInfo = {
   label: string
   description?: string
   colorKey: number
+  winScore: number
   timeLimit?: number
 }
 
@@ -34,14 +36,16 @@ const GAME_LEVELS: Record<GameLevel, GameLevelInfo> = {
     level: GameLevel.EASY,
     label: 'DIFFICULTY_EASY',
     description: 'DIFFICULTY_EASY_DESCRIPTION',
-    colorKey: 2
+    colorKey: 2,
+    winScore: 10
   },
-  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'DIFFICULTY_NORMAL', colorKey: 1 },
+  [GameLevel.NORMAL]: { level: GameLevel.NORMAL, label: 'DIFFICULTY_NORMAL', colorKey: 1, winScore: 15 },
   [GameLevel.HARD]: {
     level: GameLevel.HARD,
     label: 'DIFFICULTY_HARD',
     description: 'DIFFICULTY_HARD_DESCRIPTION',
     colorKey: 3,
+    winScore: 20,
     timeLimit: 5000
   }
 }
@@ -65,6 +69,7 @@ export const useStore = defineStore('counter', () => {
   const restartDelay = ref(0)
   const timerKey = ref(0)
   const timerRunning = ref(false)
+  const winDismissed = ref(false)
   let responseTimer: ReturnType<typeof setTimeout> | undefined
   const gameLevels: Array<GameLevelInfo> = Object.values(GAME_LEVELS)
   const storedLocale = useStorage<string | null>('locale', null)
@@ -95,7 +100,13 @@ export const useStore = defineStore('counter', () => {
 
   const currentLevel = computed(() => GAME_LEVELS[gameLevel.value])
   const isStart = computed(() => Boolean(gameState.value === GameState.START))
-  const isPlaying = computed(() => Boolean(gameState.value === GameState.PLAY || gameState.value === GameState.WAIT))
+  const isPlaying = computed(() =>
+    Boolean(
+      gameState.value === GameState.PLAY || gameState.value === GameState.PAUSE || gameState.value === GameState.WAIT
+    )
+  )
+  const isPaused = computed(() => Boolean(gameState.value === GameState.PAUSE))
+  const nextLevel = computed<GameLevelInfo | undefined>(() => GAME_LEVELS[(gameLevel.value + 1) as GameLevel])
   const isGameOver = computed(() => Boolean(gameState.value === GameState.GAME_OVER))
 
   const stopTimer = () => {
@@ -162,6 +173,7 @@ export const useStore = defineStore('counter', () => {
     wrongAnswer.value = false
     canRestart.value = false
     restartDelay.value = 0
+    winDismissed.value = false
   }
 
   const restartGame = () => {
@@ -170,6 +182,21 @@ export const useStore = defineStore('counter', () => {
       gameState.value = GameState.PLAY
       showNextValue()
     }
+  }
+
+  const continueGame = () => {
+    if (gameState.value !== GameState.PAUSE) return
+    winDismissed.value = true
+    gameState.value = GameState.PLAY
+    showNextValue()
+  }
+
+  const goToNextLevel = () => {
+    if (gameState.value !== GameState.PAUSE || !nextLevel.value) return
+    const { level } = nextLevel.value
+    resetState()
+    gameState.value = GameState.START
+    startGame(level)
   }
 
   const restartApp = () => {
@@ -191,7 +218,12 @@ export const useStore = defineStore('counter', () => {
         setTimeout(() => {
           correctAnswer.value = false
           isAnswering.value = false
-          showNextValue()
+          if (scores.value === currentLevel.value.winScore && !winDismissed.value) {
+            gameState.value = GameState.PAUSE
+            sounds.playWin()
+          } else {
+            showNextValue()
+          }
         }, 600)
       } else {
         // Wrong Response: game over
@@ -221,7 +253,9 @@ export const useStore = defineStore('counter', () => {
     currentLevel,
     isStart,
     isPlaying,
+    isPaused,
     isGameOver,
+    nextLevel,
     isAnswering,
     colorCode,
 
@@ -229,6 +263,8 @@ export const useStore = defineStore('counter', () => {
     nextLocale,
     startGame,
     restartGame,
+    continueGame,
+    goToNextLevel,
     restartApp,
     submitReponse
   }
