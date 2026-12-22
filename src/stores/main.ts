@@ -5,7 +5,6 @@ import { availableLocales, DEFAULT_LOCALE, getBrowserLocale, i18n, isAvailableLo
 import { createRandomPicker } from '@/utils'
 import { useSoundsStore } from '@/stores/sounds'
 
-// fade time constant
 const FADE_IN_MS = 500
 
 enum GameState {
